@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌲 班级树洞 | 匿名留言板</title>
+    <link href="/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/lib/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="brand-icon me-2">🌲</span>
+                <div>
+                    <span class="fw-bold">班级树洞</span>
+                    <small class="d-block text-white-50" style="font-size: 0.7em;">说出你的心里话</small>
+                </div>
+            </a>
+            <div class="navbar-text text-white-50">
+                <i class="bi bi-people-fill me-1"></i>
+                <span id="onlineCount">在线中...</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主体内容区 -->
+    <main class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+                
+                <!-- 发布框卡片 -->
+                <div class="card post-card shadow-lg mb-4 border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="avatar-circle me-3">
+                                <i class="bi bi-incognito"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 text-dark">匿名用户</h6>
+                                <small class="text-muted">你的身份将被保密</small>
+                            </div>
+                        </div>
+                        
+                        <textarea id="msgInput" class="form-control custom-textarea mb-3" rows="3" 
+                            placeholder="在这里写下你想说的话...（支持匿名，畅所欲言）" maxlength="200"></textarea>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <span id="charCount" class="char-count">0/200</span>
+                            </div>
+                            <button id="sendBtn" class="btn btn-send">
+                                <i class="bi bi-send-fill me-1"></i>发送
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 列表区标题 -->
+                <div class="d-flex justify-content-between align-items-center mb-3 px-1">
+                    <h6 class="mb-0 text-secondary">
+                        <i class="bi bi-chat-dots me-1"></i>最新动态
+                    </h6>
+                    <small class="text-muted sync-status">
+                        <i class="bi bi-arrow-repeat spin me-1"></i>实时同步中
+                    </small>
+                </div>
+
+                <!-- 留言列表容器 -->
+                <div id="msgList">
+                    <!-- 加载动画 -->
+                    <div class="text-center py-5" id="loadingSpinner">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">加载中...</span>
+                        </div>
+                        <p class="text-muted mt-2">正在加载树洞...</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="text-center text-muted py-4">
+        <small>
+            <i class="bi bi-heart-fill text-danger me-1"></i>
+            信管专业《Web开发技术》课程实践项目
+        </small>
+    </footer>
+
+    <!-- Toast 提示 -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toast" class="toast align-items-center border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="toastBody"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
